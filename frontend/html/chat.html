@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>역사 인물 채팅방</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Song+Myung&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="chat-body">
+  <!-- 상단 바: 뒤로가기 + 인물 정보 -->
+  <header class="chat-header">
+    <a href="/" class="back-link" aria-label="인물 선택으로 돌아가기">←</a>
+    <div class="seal" id="char-seal">?</div>
+    <div class="chat-header-info">
+      <h2 id="char-name">불러오는 중...</h2>
+      <p id="char-title"></p>
+    </div>
+  </header>
+
+  <!-- 대화 내용이 쌓이는 영역 -->
+  <main id="chat-box" class="chat-box" aria-live="polite"></main>
+
+  <!-- 입력창 -->
+  <footer class="chat-input-area">
+    <input
+      type="text"
+      id="question-input"
+      placeholder="궁금한 것을 여쭤보세요..."
+      autocomplete="off"
+    />
+    <button id="send-btn">여쭙기</button>
+  </footer>
+
+  <script src="/js/chat.js"></script>
+</body>
+</html>

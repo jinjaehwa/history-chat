@@ -1,0 +1,268 @@
+
+:root {
+  --hanji: #f3ede0;        /* 한지 배경색 */
+  --hanji-dark: #eae2cf;   /* 한지 어두운 톤 (유저 말풍선) */
+  --ink: #26201a;          /* 먹색 (본문 글자) */
+  --ink-soft: #6f6353;     /* 옅은 먹색 (보조 글자) */
+  --seal: #a8332a;         /* 낙관 붉은색 (포인트 색) */
+  --line: #d9cfb8;         /* 경계선 */
+  --paper: #fbf8f0;        /* 말풍선 종이색 */
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: 'Gowun Batang', serif;
+  background: var(--hanji);
+  color: var(--ink);
+}
+
+/* ---------- 낙관 (붉은 도장) — 이 디자인의 시그니처 ---------- */
+.seal {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--seal);
+  color: #f6ede4;
+  font-family: 'Song Myung', serif;
+  font-size: 1.35rem;
+  border-radius: 6px;
+  box-shadow: inset 0 0 0 2px rgba(246, 237, 228, 0.35);
+}
+
+.select-page {
+  max-width: 760px;
+  margin: 0 auto;
+  padding: 56px 20px 80px;
+}
+
+.select-header { text-align: center; margin-bottom: 48px; }
+
+.eyebrow {
+  color: var(--seal);
+  letter-spacing: 0.25em;
+  font-size: 0.8rem;
+  margin-bottom: 14px;
+}
+
+.select-header h1 {
+  font-family: 'Song Myung', serif;
+  font-size: clamp(2.2rem, 6vw, 3.2rem);
+  font-weight: 400;
+  letter-spacing: 0.12em;
+}
+
+.subtitle {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+.card-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 22px;
+}
+
+.loading-text { text-align: center; color: var(--ink-soft); grid-column: 1 / -1; }
+
+/* 인물 카드 — 족자(두루마리) 느낌 */
+.char-card {
+  position: relative;
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-top: 5px solid var(--ink);   /* 족자 윗봉 */
+  padding: 30px 24px 26px;
+  transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.char-card:hover,
+.char-card:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 24px rgba(38, 32, 26, 0.12);
+  outline: none;
+}
+
+.char-card:focus-visible { box-shadow: 0 0 0 3px var(--seal); }
+
+/* 카드 오른쪽의 세로쓰기 이름 — 옛 문서 느낌 */
+.char-card .vertical-name {
+  position: absolute;
+  top: 26px;
+  right: 20px;
+  writing-mode: vertical-rl;      /* 글자를 세로로 세움 */
+  font-family: 'Song Myung', serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.3em;
+  color: var(--ink-soft);
+}
+
+.char-card .seal { margin-bottom: 18px; }
+
+.char-card h2 {
+  font-family: 'Song Myung', serif;
+  font-size: 1.5rem;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+
+.char-card .card-title { color: var(--ink-soft); font-size: 0.88rem; }
+.char-card .card-era { color: var(--seal); font-size: 0.8rem; margin-top: 12px; }
+
+.chat-body {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh; /* 모바일 주소창 고려 */
+}
+
+.chat-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 18px;
+  background: var(--paper);
+  border-bottom: 1px solid var(--line);
+}
+
+.back-link {
+  text-decoration: none;
+  color: var(--ink-soft);
+  font-size: 1.3rem;
+  padding: 4px 8px;
+}
+
+.chat-header-info h2 {
+  font-family: 'Song Myung', serif;
+  font-size: 1.15rem;
+  font-weight: 400;
+}
+
+.chat-header-info p { color: var(--ink-soft); font-size: 0.78rem; }
+
+/* 대화 영역 */
+.chat-box {
+  flex: 1;
+  overflow-y: auto;
+  padding: 24px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 760px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* 말풍선 공통 */
+.bubble {
+  max-width: 78%;
+  padding: 12px 16px;
+  line-height: 1.65;
+  font-size: 0.95rem;
+  white-space: pre-wrap;   /* 줄바꿈 유지 */
+}
+
+/* 인물(AI) 말풍선 — 종이 문서 느낌 */
+.bubble.character {
+  align-self: flex-start;
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--seal);  /* 낙관색 포인트 */
+}
+
+/* 유저 말풍선 */
+.bubble.user {
+  align-self: flex-end;
+  background: var(--hanji-dark);
+  border: 1px solid var(--line);
+}
+
+/* 생각 중 표시 */
+.bubble.thinking { color: var(--ink-soft); font-style: italic; }
+
+/* 근거 보기 */
+.source-toggle {
+  display: inline-block;
+  margin-top: 10px;
+  background: none;
+  border: 1px solid var(--seal);
+  color: var(--seal);
+  font-family: inherit;
+  font-size: 0.75rem;
+  padding: 3px 10px;
+  cursor: pointer;
+  border-radius: 3px;
+}
+
+.source-toggle:hover { background: var(--seal); color: var(--paper); }
+
+.source-panel {
+  margin-top: 10px;
+  padding: 10px 12px;
+  background: var(--hanji);
+  border: 1px dashed var(--line);
+  font-size: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.source-panel strong { color: var(--seal); display: block; margin-bottom: 2px; }
+.source-panel .source-item + .source-item { margin-top: 8px; }
+
+/* 입력창 */
+.chat-input-area {
+  display: flex;
+  gap: 10px;
+  padding: 14px 16px calc(14px + env(safe-area-inset-bottom));
+  background: var(--paper);
+  border-top: 1px solid var(--line);
+}
+
+#question-input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  background: var(--hanji);
+  font-family: inherit;
+  font-size: 0.95rem;
+  border-radius: 4px;
+}
+
+#question-input:focus {
+  outline: none;
+  border-color: var(--seal);
+}
+
+#send-btn {
+  padding: 12px 20px;
+  border: none;
+  background: var(--ink);
+  color: var(--paper);
+  font-family: 'Song Myung', serif;
+  font-size: 0.95rem;
+  cursor: pointer;
+  border-radius: 4px;
+}
+
+#send-btn:hover { background: var(--seal); }
+#send-btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* 모션 최소화 설정 존중 */
+@media (prefers-reduced-motion: reduce) {
+  .char-card { transition: none; }
+}
+
+/* 근거 패널 안의 "원문 보기" 링크 — 국사편찬위 사이트로 연결 */
+.source-panel a {
+  color: var(--seal);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1px solid var(--seal);
+  white-space: nowrap;
+}
+.source-panel a:hover { background: var(--seal); color: var(--paper); }
